@@ -1,0 +1,65 @@
+"""Alembic environment.
+
+The database URL comes from the Alembic config when set programmatically (tests, CLI helper),
+otherwise from the validated application settings (DATABASE_URL). It is never printed.
+"""
+
+from __future__ import annotations
+
+from logging.config import fileConfig
+
+from alembic import context
+from sqlalchemy import create_engine, pool
+
+from knowflow_api import models  # noqa: F401  (registers all tables on Base.metadata)
+from knowflow_api.core.config import load_settings
+from knowflow_api.db.base import Base
+
+config = context.config
+if config.config_file_name is not None:  # CLI runs: use alembic.ini's logging setup
+    fileConfig(config.config_file_name, disable_existing_loggers=False)
+target_metadata = Base.metadata
+
+
+def _database_url() -> str:
+    url = config.get_main_option("sqlalchemy.url")
+    if url:
+        return url
+    return load_settings().database_url.get_secret_value()
+
+
+def _include_object(obj: object, name: str | None, type_: str, reflected: bool, compare_to: object) -> bool:
+    # Tables owned by extensions are not ours to manage.
+    return not (type_ == "table" and name in {"spatial_ref_sys"})
+
+
+def run_migrations_offline() -> None:
+    context.configure(
+        url=_database_url(),
+        target_metadata=target_metadata,
+        literal_binds=True,
+        compare_type=True,
+        include_object=_include_object,
+    )
+    with context.begin_transaction():
+        context.run_migrations()
+
+
+def run_migrations_online() -> None:
+    engine = create_engine(_database_url(), poolclass=pool.NullPool)
+    with engine.connect() as connection:
+        context.configure(
+            connection=connection,
+            target_metadata=target_metadata,
+            compare_type=True,
+            include_object=_include_object,
+        )
+        with context.begin_transaction():
+            context.run_migrations()
+    engine.dispose()
+
+
+if context.is_offline_mode():
+    run_migrations_offline()
+else:
+    run_migrations_online()

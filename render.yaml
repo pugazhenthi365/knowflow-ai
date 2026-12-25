@@ -1,0 +1,68 @@
+# Render blueprint: the API and the worker as two services. The database is hosted on Neon and the
+# web app on Vercel. Values marked `sync: false` are asked for in the Render dashboard.
+#
+# Render's free plan covers web services only. To run everything on one free instance, delete the
+# worker service below and set the API's startCommand to: bash scripts/start-api-and-worker.sh
+envVarGroups:
+  - name: knowflow-shared
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: EMAIL_BACKEND
+        value: smtp
+      - key: STORAGE_BACKEND
+        value: database # services do not share a disk
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_GENERATION_MODEL
+        value: gemini-helium
+      - key: GEMINI_EMBEDDING_MODEL
+        value: gemini-embedding-2
+      - key: EMBEDDING_DIMENSIONS
+        value: "768"
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: UV_PROJECT_ENVIRONMENT
+        value: .venv
+
+services:
+  - type: web
+    name: knowflow-api
+    runtime: python
+    plan: free
+    buildCommand: pip install uv && uv sync --frozen --no-dev --all-packages
+    startCommand: bash scripts/start-api.sh
+    healthCheckPath: /api/health
+    envVars:
+      - fromGroup: knowflow-shared
+      - key: TRUSTED_PROXY_HOPS
+        value: "2" # the proxies in front of the API: Vercel and Render
+      - { key: DATABASE_URL, sync: false }
+      - { key: CORS_ORIGINS, sync: false }
+      - { key: WEB_APP_URL, sync: false }
+      - { key: GEMINI_API_KEY, sync: false }
+      - { key: SMTP_HOST, sync: false }
+      - { key: SMTP_PORT, sync: false }
+      - { key: SMTP_USERNAME, sync: false }
+      - { key: SMTP_PASSWORD, sync: false }
+      - { key: EMAIL_FROM, sync: false }
+
+  - type: worker
+    name: knowflow-worker
+    runtime: python
+    plan: starter
+    buildCommand: pip install uv && uv sync --frozen --no-dev --all-packages
+    startCommand: bash scripts/start-worker.sh
+    envVars:
+      - fromGroup: knowflow-shared
+      - { key: DATABASE_URL, sync: false }
+      - { key: CORS_ORIGINS, sync: false }
+      - { key: WEB_APP_URL, sync: false }
+      - { key: GEMINI_API_KEY, sync: false }
+      - { key: SMTP_HOST, sync: false }
+      - { key: SMTP_PORT, sync: false }
+      - { key: SMTP_USERNAME, sync: false }
+      - { key: SMTP_PASSWORD, sync: false }
+      - { key: EMAIL_FROM, sync: false }

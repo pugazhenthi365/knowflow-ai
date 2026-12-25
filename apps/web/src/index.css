@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/schibsted-grotesk/wght.css";
+
+/*
+ * Design tokens (shadcn/ui names). One idea runs through the interface: an answer points at a
+ * highlighted passage in a document. Deep green is the frame, white is the page, and the
+ * highlighter colour (`mark`) is only used for sources and cited text.
+ */
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Schibsted Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-frame: var(--frame);
+  --color-frame-raised: var(--frame-raised);
+  --color-frame-foreground: var(--frame-foreground);
+  --color-frame-muted: var(--frame-muted);
+  --color-mark: var(--mark);
+  --color-signal: var(--signal);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #10231f;
+  --card: #ffffff;
+  --card-foreground: #10231f;
+  --primary: #005747;
+  --primary-foreground: #ffffff;
+  --frame: #00463c;
+  --frame-raised: #0a5a4e;
+  --frame-foreground: #ffffff;
+  --frame-muted: #b9d6ce;
+  --mark: #d9f26b;
+  --signal: #e9f6cf;
+  --muted: #f2f5f3;
+  --muted-foreground: #50635e;
+  --accent: #e8efec;
+  --accent-foreground: #00463c;
+  --destructive: #b3321d;
+  --destructive-soft: #ffece7;
+  --success: #0b6b4f;
+  --border: #d8e0dd;
+  --input: #a9b8b3;
+  --ring: #007a63;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+  button:not(:disabled),
+  summary,
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  ::selection {
+    background-color: var(--color-mark);
+    color: var(--color-foreground);
+  }
+}
+
+/* A felt-tip highlighter drawn behind running text, also across line breaks. */
+@utility marker {
+  background-color: var(--color-mark);
+  color: var(--color-foreground);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0.12em 0.2em;
+  margin-inline: -0.2em;
+  border-radius: 2px;
+}
+
+/* Native select with its own arrow, so it looks the same in every browser. */
+@utility select-arrow {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2350635e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+}
+@utility select-arrow-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+}

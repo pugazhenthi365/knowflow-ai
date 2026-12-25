@@ -1,0 +1,16 @@
+NORTHWIND ROBOTICS - CUSTOMER SUPPORT FAQ (fictional sample document)
+
+How do customers reach support?
+Support is available by email at help@northwind.example and by phone from Monday to Friday, 08:00 to 18:00 Central European Time. Customers with a Premium plan can also call the emergency line at any time.
+
+What are the response times?
+Premium customers receive a first response within 1 hour. Standard customers receive a first response within 8 business hours.
+
+How long is the warranty?
+Every PickPal robot has a warranty of 24 months from delivery. The battery has a separate warranty of 12 months. Damage caused by water or by unapproved spare parts is not covered.
+
+How are returns handled?
+Unused robots can be returned within 30 days of delivery. Northwind Robotics refunds the purchase price within 14 days of receiving the return. Return shipping is paid by the customer.
+
+How is a robot sent in for repair?
+The customer opens a repair ticket and receives a shipping label by email. A typical repair takes 7 business days. Premium customers receive a loan robot during the repair.

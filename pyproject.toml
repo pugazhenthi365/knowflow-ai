@@ -1,0 +1,50 @@
+[project]
+name = "knowflow-ai"
+version = "0.1.0"
+description = "KnowFlow AI - enterprise knowledge assistant (Python workspace root)"
+requires-python = ">=3.12,<3.14"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["apps/api", "apps/worker"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "httpx>=0.28",
+  "mypy>=1.13",
+  "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = [
+  "S101",   # assert is fine in tests
+]
+
+[tool.ruff.lint.per-file-ignores]
+"apps/*/tests/**" = ["S105", "S106", "S108"]
+"apps/api/src/knowflow_api/migrations/versions/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = ["apps/api/src", "apps/worker/src"]
+packages = ["knowflow_api", "knowflow_worker"]
+
+[[tool.mypy.overrides]]
+module = ["pgvector.*"]
+ignore_missing_imports = true
+
+# PyMuPDF and python-docx ship partly untyped functions.
+[[tool.mypy.overrides]]
+module = ["knowflow_api.documents.parsers", "knowflow_api.evaluation.build_samples"]
+disallow_untyped_calls = false

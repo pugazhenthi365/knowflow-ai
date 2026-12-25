@@ -1,0 +1,23 @@
+[project]
+name = "knowflow-worker"
+version = "1.0.0"
+description = "KnowFlow AI background worker (PostgreSQL-backed job queue)"
+requires-python = ">=3.12,<3.14"
+dependencies = ["knowflow-api"]
+
+[project.scripts]
+knowflow-worker = "knowflow_worker.main:main"
+
+[tool.uv.sources]
+knowflow-api = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/knowflow_worker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"

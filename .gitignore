@@ -1,0 +1,44 @@
+# Working documentation: kept locally, never committed. Only the README pictures are.
+docs/*
+!docs/screenshots/
+~$*.docx
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+apps/web/playwright-report/
+apps/web/test-results/
+coverage/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Local development email outbox
+.outbox/
+
+# Local uploads and evaluation output
+.storage/
+evaluation-report.*
+
+# Logs of start-knowflow.cmd
+.local-logs/

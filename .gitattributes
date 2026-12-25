@@ -1,0 +1,4 @@
+* text=auto
+# Windows needs CRLF in command files, Linux needs LF in shell scripts.
+*.cmd text eol=crlf
+*.sh text eol=lf
